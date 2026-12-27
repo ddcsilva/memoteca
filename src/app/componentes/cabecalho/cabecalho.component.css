@@ -1,45 +1,39 @@
-.cabecalho {
-  background: url(/assets/imagens/fundo-cabecalho.png);
-  background-size: cover;
+header {
+  background: #154580 url(/assets/imagens/fundo-cabecalho.png) center / cover;
+}
+.container {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding: 0;
 }
-
-.cabecalho .logo {
-  width: 46%;
-  padding: 2rem 3rem;
+.container div {
+  padding: 1.7rem 0;
 }
-
-.cabecalho .logo img {
-  width: 90%;
-  max-width: 350px;
-  margin-bottom: 2rem;
+.logo {
+  width: min(235px, 80%);
+  display: block;
 }
-
-.cabecalho .imagem{
-  width: 40%;
+.ilustracao {
+  width: min(37%, 395px);
 }
-
-.cabecalho p {
-  font-size: 2rem;
-  color: #6BD1FF;
+p {
+  margin-top: 0.9rem;
+  font-size: 1.12rem;
+  color: #d3f4ff;
 }
-
-@media (max-width: 576px) {
-  .cabecalho .logo {
-    padding: 2rem;
-  }
-  .cabecalho p {
-    font-size: 1.5rem
-  }
+a:focus-visible {
+  display: block;
+  outline-color: white;
 }
-
-@media (max-width: 768px) {
-  .cabecalho .logo {
-    width: 90%;
-  }
-  .cabecalho .imagem {
+@media (max-width: 680px) {
+  .ilustracao {
     display: none;
+  }
+  .logo {
+    width: 175px;
+  }
+  p {
+    font-size: 1rem;
   }
 }

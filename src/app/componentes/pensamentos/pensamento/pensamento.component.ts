@@ -1,25 +1,14 @@
-import { Pensamento } from './../pensamento';
-import { Component, Input } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Rascunho } from '../pensamento';
 
 @Component({
   selector: 'app-pensamento',
+  imports: [RouterLink],
   templateUrl: './pensamento.component.html',
-  styleUrls: ['./pensamento.component.css']
+  styleUrl: './pensamento.component.css',
 })
 export class PensamentoComponent {
-
-  @Input() pensamento: Pensamento = {
-    id: 0,
-    conteudo: 'I love Angular',
-    autoria: 'Nay',
-    modelo: 'modelo3',
-  }
-
-  larguraPensamento(): string {
-    if (this.pensamento.conteudo.length >= 256) {
-      return 'pensamento-g';
-    }
-    return 'pensamento-p';
-  }
-
+  readonly pensamento = input.required<Rascunho>();
+  readonly idPensamento = input<string>();
 }

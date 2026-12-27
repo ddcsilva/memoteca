@@ -1,18 +1,24 @@
-.mural {
+header {
   display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
   flex-wrap: wrap;
-  gap: 2rem;
-  justify-content: center;
-  margin: 1rem 0 2rem;
+  margin-bottom: 2rem;
 }
-
-.d-flex{
-  display: flex;
-  flex-direction: column;
+.botao span {
+  font-size: 1.5rem;
+  line-height: 1;
+  font-weight: 400;
+}
+.mural {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
   gap: 2rem;
 }
-
-.sem-pensamentos {
-  text-align: center;
-  padding: 2rem 0 5rem;
+.mural > p {
+  grid-column: 1 / -1;
+}
+app-pensamento {
+  max-width: 34rem;
 }

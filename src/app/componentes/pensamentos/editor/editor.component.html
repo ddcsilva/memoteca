@@ -1,0 +1,85 @@
+<section class="container">
+  @if (registro.isLoading()) {
+    <p role="status">Carregando pensamento…</p>
+  } @else if (naoEncontrado() || registro.error()) {
+    <p role="alert">
+      {{
+        naoEncontrado() ? 'Pensamento não encontrado.' : 'Não foi possível carregar o pensamento.'
+      }}
+    </p>
+    <a routerLink="/listarPensamento">Voltar ao mural</a>
+  } @else {
+    <h1>{{ excluir ? 'Excluir pensamento?' : id() ? 'Editar pensamento' : 'Novo pensamento' }}</h1>
+    <form (ngSubmit)="confirmar()" #form="ngForm">
+      @if (excluir) {
+        <app-pensamento [pensamento]="dados()" />
+        <p>Esta ação não pode ser desfeita.</p>
+      } @else {
+        <div class="campos">
+          <label for="pensamento">Pensamento</label>
+          <textarea
+            id="pensamento"
+            name="pensamento"
+            [(ngModel)]="conteudo"
+            required
+            pattern="[\s\S]*\S[\s\S]*"
+            #texto="ngModel"
+            rows="4"
+            placeholder="Escreva seu pensamento"
+          ></textarea>
+          @if (texto.invalid && texto.touched) {
+            <small role="alert">Escreva um pensamento.</small>
+          }
+          <label for="autoria">Autoria ou fonte</label>
+          <input
+            id="autoria"
+            name="autoria"
+            [(ngModel)]="autoria"
+            required
+            pattern=".*\S.*"
+            #fonte="ngModel"
+            placeholder="Quem escreveu?"
+          />
+          @if (fonte.invalid && fonte.touched) {
+            <small role="alert">Informe a autoria ou a fonte.</small>
+          }
+          <fieldset>
+            <legend>Modelo do cartão</legend>
+            @for (opcao of modelos; track opcao) {
+              <label [class]="opcao">
+                <input type="radio" name="modelo" [value]="opcao" [(ngModel)]="modelo" />
+                Modelo {{ $index + 1 }}
+              </label>
+            }
+          </fieldset>
+        </div>
+        <div class="previa">
+          <h2>Prévia</h2>
+          <app-pensamento
+            [pensamento]="{
+              conteudo: dados().conteudo || 'Seu pensamento aparecerá aqui.',
+              autoria: dados().autoria || 'Autoria ou fonte',
+              modelo: modelo(),
+            }"
+          />
+        </div>
+      }
+      @if (erro()) {
+        <p role="alert">{{ erro() }}</p>
+      }
+      <div class="botoes">
+        <button
+          type="submit"
+          class="botao"
+          [class.perigo]="excluir"
+          [disabled]="form.invalid || ocupado()"
+        >
+          {{ ocupado() ? 'Aguarde…' : excluir ? 'Excluir' : 'Salvar' }}
+        </button>
+        <a class="botao secundaria" [routerLink]="ocupado() ? null : '/listarPensamento'"
+          >Cancelar</a
+        >
+      </div>
+    </form>
+  }
+</section>

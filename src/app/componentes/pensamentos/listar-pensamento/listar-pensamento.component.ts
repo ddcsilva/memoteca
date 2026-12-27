@@ -1,20 +1,16 @@
-import { PensamentoService } from './../pensamento/pensamento.service';
-import { Pensamento } from './../pensamento';
-import { Component, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
+import { PensamentoComponent } from '../pensamento/pensamento.component';
+import { PensamentoService } from '../pensamento.service';
 
 @Component({
   selector: 'app-listar-pensamento',
+  imports: [RouterLink, PensamentoComponent],
   templateUrl: './listar-pensamento.component.html',
-  styleUrls: ['./listar-pensamento.component.css']
+  styleUrl: './listar-pensamento.component.css',
 })
-export class ListarPensamentoComponent implements OnInit {
-  listaPensamentos: Pensamento[] = [];
-
-  constructor(private service: PensamentoService) {}
-
-  ngOnInit(): void {
-    this.service.listar().subscribe((pensamentos) => {
-      this.listaPensamentos = pensamentos;
-    });
-  }
+export class ListarPensamentoComponent {
+  private readonly service = inject(PensamentoService);
+  protected readonly mural = rxResource({ stream: () => this.service.listar() });
 }

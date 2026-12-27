@@ -1,64 +1,49 @@
-.acoes {
+:host {
+  display: block;
+  min-width: 0;
+}
+article {
+  height: 100%;
   display: flex;
-  justify-content: flex-end
+  flex-direction: column;
+  align-items: flex-start;
+  background: white;
+  border: 1px solid #d9e4ec;
+  border-radius: 0.85rem;
+  box-shadow: 6px 6px 0 var(--cor);
+  padding: 1.5rem;
+  overflow-wrap: anywhere;
 }
-
-.botao-excluir {
-  border: none;
-  cursor: pointer;
-  margin-left: 5px;
-  margin-top: 10px;
+blockquote {
+  margin: 1.1rem 0;
+  font-size: 1.22rem;
+  letter-spacing: -0.02em;
+  white-space: pre-wrap;
+  font-weight: 500;
 }
-
-.botao-editar {
-  border: none;
-  cursor: pointer;
-  margin-right: 10px;
-  margin-top: 10px;
+p {
+  font-size: 0.93rem;
+  font-weight: 600;
+  margin: auto 0 0;
+  color: #45627d;
 }
-
-.pensamento {
-  background-color: #F8F9FE;
-  padding: 1rem;
-  box-sizing: border-box;
+.acoes {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  margin-top: 1.15rem;
+  border-top: 1px solid #e2ebf1;
+  padding-top: 0.6rem;
+  margin-bottom: -0.65rem;
 }
-
-.pensamento .conteudo {
-  margin: 1rem auto;
-  word-wrap: break-word;
+a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 0.5rem;
 }
-
-.pensamento .autoria {
-  word-wrap: break-word;
-}
-
-.modelo1 {
-  box-shadow: 8px 8px 0px #154580;
-}
-
-.modelo2 {
-  box-shadow: 8px 8px 0px #6BD1FF;
-}
-
-.modelo3 {
-  box-shadow: 8px 8px 0px #84EEC1;
-}
-
-.pensamento-g {
-  width: 556px;
-}
-
-.pensamento-p {
-  width: 262px;
-}
-
-@media screen and (max-width: 768px) {
-  .pensamento-g {
-    width: 100%;
-  }
-}
-@media screen and (max-width: 426px) {
-  .pensamento-p {
-    width: 100%;
-  }
+a:hover {
+  background: #eaf3fc;
 }

@@ -1,5 +1,9 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
 main {
-  background: url(/assets/imagens/background-completo.png);
-  background-size: cover;
-  min-height: 60vh;
+  flex: 1;
+  background: #f4f8fb;
 }

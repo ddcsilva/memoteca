@@ -1,0 +1,97 @@
+.container {
+  max-width: 950px;
+}
+h1 {
+  margin-bottom: 1.6rem;
+}
+form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 1.8rem 3rem;
+  align-items: start;
+}
+form:has(> app-pensamento) {
+  grid-template-columns: minmax(0, 30rem);
+}
+.campos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.45rem;
+}
+label,
+legend,
+h2 {
+  font-size: 1rem;
+  color: var(--azul);
+  font-weight: 650;
+}
+h2 {
+  margin-bottom: 0.45rem;
+}
+textarea,
+input:not([type='radio']) {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid #8da8bc;
+  border-radius: 0.6rem;
+  resize: vertical;
+  color: inherit;
+  margin-bottom: 0.6rem;
+}
+fieldset {
+  display: flex;
+  gap: 0.65rem;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+legend {
+  margin-bottom: 0.6rem;
+  padding: 0;
+}
+fieldset label {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  padding: 0.6rem 0.85rem;
+  background: white;
+  border: 1px solid #cadae6;
+  border-bottom: 4px solid var(--cor);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+input[type='radio'] {
+  margin: 0;
+  accent-color: var(--azul);
+}
+.botoes,
+form > p {
+  grid-column: 1 / -1;
+}
+.botoes {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.secundaria {
+  border-color: var(--azul);
+  color: var(--azul);
+  background: white;
+}
+.secundaria:hover {
+  background: #d6eaff;
+}
+.perigo {
+  background: #b21b36;
+}
+.perigo:hover {
+  background: #89152a;
+}
+@media (max-width: 760px) {
+  form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

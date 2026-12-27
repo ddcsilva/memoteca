@@ -1,13 +1,23 @@
-<div class="pensamento {{ pensamento.modelo }} ff-roboto-mono" [ngClass]="larguraPensamento()">
-  <img src="/assets/imagens/{{ pensamento.modelo }}.png" alt="Aspas coloridas">
-  <p class="conteudo">{{ pensamento.conteudo }}</p>
-  <p class="autoria"><b>{{ pensamento.autoria }}</b></p>
-  <div class="acoes">
-    <button class="botao-editar" routerLink="/pensamentos/editarPensamento/{{ pensamento.id }}" alt="Ícone de editar">
-      <img src="/assets/imagens/icone-editar.png" alt="Ícone de editar">
-    </button>
-    <button class="botao-excluir" routerLink="/pensamentos/excluirPensamento/{{ pensamento.id }}">
-      <img src="/assets/imagens/icone-excluir.png" alt="Ícone de excluir">
-    </button>
-  </div>
-</div>
+<article [class]="pensamento().modelo">
+  <img src="assets/imagens/{{ pensamento().modelo }}.png" width="41" height="32" alt="" />
+  <blockquote>{{ pensamento().conteudo }}</blockquote>
+  <p>{{ pensamento().autoria }}</p>
+  @if (idPensamento(); as id) {
+    <div class="acoes">
+      <a
+        [routerLink]="['/pensamentos/editarPensamento', id]"
+        aria-label="Editar pensamento de {{ pensamento().autoria }}"
+        title="Editar"
+      >
+        <img src="assets/imagens/icone-editar.png" alt="" width="22" height="22" />
+      </a>
+      <a
+        [routerLink]="['/pensamentos/excluirPensamento', id]"
+        aria-label="Excluir pensamento de {{ pensamento().autoria }}"
+        title="Excluir"
+      >
+        <img src="assets/imagens/icone-excluir.png" alt="" width="22" height="22" />
+      </a>
+    </div>
+  }
+</article>
