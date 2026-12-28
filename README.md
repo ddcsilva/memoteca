@@ -3,7 +3,7 @@
 ![Angular 22](https://img.shields.io/badge/Angular%2022-57606A?style=flat)
 ![TypeScript 6](https://img.shields.io/badge/TypeScript%206-57606A?style=flat)
 ![JSON Server](https://img.shields.io/badge/JSON%20Server-57606A?style=flat)
-[![CI](https://github.com/ddcsilva/memoteca-angular-crud/actions/workflows/ci.yml/badge.svg)](https://github.com/ddcsilva/memoteca-angular-crud/actions/workflows/ci.yml)
+[![CI](https://github.com/ddcsilva/memoteca/actions/workflows/ci.yml/badge.svg)](https://github.com/ddcsilva/memoteca/actions/workflows/ci.yml)
 
 Memoteca is a personal board for ideas and quotes. Write a note, credit its source, and preview three card styles before saving it to the board.
 
@@ -33,8 +33,8 @@ Memoteca is a personal board for ideas and quotes. Write a note, credit its sour
 Use **Node.js 24.15.0 or later in the 24.x series** with npm. The project includes the Angular CLI.
 
 ```sh
-git clone https://github.com/ddcsilva/memoteca-angular-crud.git
-cd memoteca-angular-crud
+git clone https://github.com/ddcsilva/memoteca.git
+cd memoteca
 npm ci
 npm start
 ```
@@ -84,8 +84,8 @@ Vitest checks the HTTP service and card rendering. The [Playwright tests](e2e/mu
 
 ## Origin and credits
 
-Memoteca began as a study project for Alura’s **Angular 14: aplique os conceitos e desenvolva seu primeiro CRUD**, taught by Nayanne Batista. The [original README](https://github.com/ddcsilva/memoteca-angular-crud/blob/005f1a03e2ab2b4921dc969b19101f1d4907cd9f/README.md) credits the course and instructor.
+Memoteca began as a study project for Alura’s **Angular 14: aplique os conceitos e desenvolva seu primeiro CRUD**, taught by Nayanne Batista. The [original README](https://github.com/ddcsilva/memoteca/blob/005f1a03e2ab2b4921dc969b19101f1d4907cd9f/README.md) credits the course and instructor.
 
-[Danilo Silva](https://github.com/ddcsilva) authored the 14 commits in the [February 2023 course project](https://github.com/ddcsilva/memoteca-angular-crud/tree/005f1a03e2ab2b4921dc969b19101f1d4907cd9f), which used Angular 15.1.4. The later [Angular 22 update](https://github.com/ddcsilva/memoteca-angular-crud/commit/3e4cba3077fa8020ef34eb1bfe431e589929f6b8) consolidated the forms and added validation. A [separate change](https://github.com/ddcsilva/memoteca-angular-crud/commit/4a0b3f4a1ea080e79e6f7ea524a54815e86a7b27) added Vitest and Playwright tests and configured GitHub Actions.
+[Danilo Silva](https://github.com/ddcsilva) authored the 14 commits in the [February 2023 course project](https://github.com/ddcsilva/memoteca/tree/005f1a03e2ab2b4921dc969b19101f1d4907cd9f), which used Angular 15.1.4. The later [Angular 22 update](https://github.com/ddcsilva/memoteca/commit/3e4cba3077fa8020ef34eb1bfe431e589929f6b8) consolidated the forms and added validation. A [separate change](https://github.com/ddcsilva/memoteca/commit/4a0b3f4a1ea080e79e6f7ea524a54815e86a7b27) added Vitest and Playwright tests and configured GitHub Actions.
 
 The original repository specified no project-wide license. The [backend package](backend/package.json) retains its ISC declaration. The Inter typeface uses the SIL Open Font License 1.1. The interface retains the original notice “© 2022 Grupo Alura. Todos os direitos reservados.”
